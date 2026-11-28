@@ -1,0 +1,51 @@
+// ─────────────────────────────────────────────────────────────
+//  SITE SETTINGS: the only file you need to edit.
+//  After editing, rebuild: `npm run build` (output goes to /out).
+//  Empty strings are hidden on the page.
+// ─────────────────────────────────────────────────────────────
+export const site = {
+  brand: "Wubbo Studio",
+  url: "", // your live domain, e.g. "https://wubbostudio.com" (used for social previews)
+
+  // WHOP ──────────────────────────────────────────────────────
+  // Whop dashboard → your product → Checkout links → copy link.
+  whopCheckoutUrl: "",
+  // Optional: your Whop store page (used when the checkout link is empty).
+  whopStoreUrl: "",
+  // Buyers log in here to reach what they bought.
+  loginUrl: "https://whop.com",
+
+  // PRICE ─────────────────────────────────────────────────────
+  price: "$49",
+  compareAt: "", // e.g. "$79", shown crossed out
+  priceNote: "one-time",
+  // A REAL sale deadline, e.g. "2026-12-05T23:59:00Z". "" = no countdown.
+  offerEnds: "",
+  offerText: "Launch price",
+
+  // RESULTS ───────────────────────────────────────────────────
+  // Real numbers only, e.g. { value: "1.2M", label: "views in 30 days" }.
+  results: [] as { value: string; label: string }[],
+  channelUrl: "",
+
+  // LEGAL / SUPPORT ───────────────────────────────────────────
+  supportEmail: "",
+  termsUrl: "",
+  privacyUrl: "",
+  refundUrl: "",
+}
+
+export const buyHref = site.whopCheckoutUrl || site.whopStoreUrl || "#pricing"
+export const buyIsExternal = buyHref.startsWith("http")
+
+// Facts about the pipeline, counted from the repo on 2026-11-28.
+export const facts = {
+  agents: 8,
+  pipelineTools: 30,
+  blenderTools: 165,
+  characters: 29,
+  props: 455,
+  sets: 38,
+  anims: 45,
+  setups: 219,
+}

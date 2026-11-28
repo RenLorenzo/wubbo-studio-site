@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Open Runde", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-crab: var(--crab);
+  --color-crab-deep: var(--crab-deep);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-dim: var(--dim);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-blink: blink 1.1s steps(2, start) infinite;
+}
+
+/* The site is dark only. */
+:root {
+  --background: #0d0c0b;
+  --foreground: #f5f1ec;
+  --ink: #0d0c0b;
+  --panel: #151312;
+  --panel-2: #1c1917;
+  --card: #151312;
+  --card-foreground: #f5f1ec;
+  --popover: #1c1917;
+  --popover-foreground: #f5f1ec;
+  --primary: #ff4b3e;
+  --primary-foreground: #ffffff;
+  --secondary: #24201d;
+  --secondary-foreground: #f5f1ec;
+  --muted: #24201d;
+  --muted-foreground: #a39a92;
+  --dim: #6f6761;
+  --accent: #24201d;
+  --accent-foreground: #f5f1ec;
+  --destructive: #ff6b5f;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #ffd23f;
+  --radius: 0.875rem;
+
+  --crab: #ff4b3e;
+  --crab-deep: #c9372c;
+  --sun: #ffd23f;
+  --mint: #7ee2a0;
+  --sky: #7cc0ff;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--crab) 70%, transparent);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.rise { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+@layer utilities {
+  /* faint block-stud dot grid used behind sections */
+  .studs {
+    background-image: radial-gradient(circle at 12px 12px, rgb(255 255 255 / 0.045) 4.5px, transparent 5.5px);
+    background-size: 24px 24px;
+  }
+  .fade-b { mask-image: linear-gradient(to bottom, #000 30%, transparent); }
+  .fade-y { mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
+  .fade-x { mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+
+  /* two-tone headline: second line muted */
+  .h-display {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .h-section {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .text-pretty { text-wrap: pretty; }
+}
