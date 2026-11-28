@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 export const site = {
   brand: "Wubbo Studio",
-  url: "", // your live domain, e.g. "https://wubbostudio.com" (used for social previews)
+  url: "https://ecimortos.dev", // your live domain, e.g. "https://wubbostudio.com" (used for social previews)
 
   // WHOP ──────────────────────────────────────────────────────
   // Whop dashboard → your product → Checkout links → copy link.
