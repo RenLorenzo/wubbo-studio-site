@@ -10,7 +10,7 @@ The site doesn't take payments itself. Every "Get access" button opens your Whop
    - a **file** (a ZIP of the pipeline and the setup guide)
    - access to a **Discord** server or role
    - a **course** or a page of links
-4. Add a **pricing plan**: one-time payment at the same price as on the site (`$49` right now).
+4. Add a **pricing plan**: one-time payment at the same price as on the site (`$19` right now).
 
 ## 2. Copy your checkout link
 
@@ -22,7 +22,7 @@ Open `src/config/site.ts` and fill in:
 
 ```ts
 whopCheckoutUrl: "PASTE YOUR CHECKOUT LINK HERE",
-price: "$49",          // same as the Whop plan
+price: "$19",          // same as the Whop plan
 compareAt: "",         // optional old price, e.g. "$79"
 offerEnds: "",         // optional REAL sale end date, e.g. "2026-12-05T23:59:00Z"
 guarantee: "",         // only if you really offer one, e.g. "14-day money-back guarantee"

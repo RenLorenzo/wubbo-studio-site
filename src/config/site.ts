@@ -9,15 +9,15 @@ export const site = {
 
   // WHOP ──────────────────────────────────────────────────────
   // Whop dashboard → your product → Checkout links → copy link.
-  whopCheckoutUrl: "",
+  whopCheckoutUrl: "https://whop.com/ecimortos/products/full-pipeline/",
   // Optional: your Whop store page (used when the checkout link is empty).
-  whopStoreUrl: "",
+  whopStoreUrl: "https://whop.com/ecimortos/",
   // Buyers log in here to reach what they bought.
-  loginUrl: "https://whop.com",
+  loginUrl: "https://whop.com/ecimortos/exp_UtXm0IqmaDUaDY/app/",
 
   // PRICE ─────────────────────────────────────────────────────
-  price: "$49",
-  compareAt: "", // e.g. "$79", shown crossed out
+  price: "$19",
+  compareAt: "$23.75", // shown crossed out (matches the Whop product page)
   priceNote: "one-time",
   // A REAL sale deadline, e.g. "2026-12-05T23:59:00Z". "" = no countdown.
   offerEnds: "",
