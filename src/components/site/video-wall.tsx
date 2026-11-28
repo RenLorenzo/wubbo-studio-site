@@ -58,7 +58,10 @@ export function VideoWall() {
         <Row ids={rowB} reverse />
       </div>
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        Every frame above was made by the pipeline. <span className="text-foreground">No hand animation.</span>
+        Every frame above was made by the pipeline. <span className="text-foreground">No hand animation.</span>{" "}
+        <a href="#pricing" className="font-medium text-crab underline-offset-4 hover:underline">
+          Make shorts like these →
+        </a>
       </p>
     </section>
   )

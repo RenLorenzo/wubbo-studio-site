@@ -1,6 +1,6 @@
 "use client"
 
-import { buyHref, buyIsExternal, site } from "@/config/site"
+import { buyHref, buyIsExternal, savePct, site } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { ArrowRight } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -38,12 +38,19 @@ export function BuyBar() {
       <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#1a1716]/85 py-2 pr-2 pl-4 shadow-[0_20px_60px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl md:rounded-full md:pl-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/media/wubbo.png" alt="" className="hidden size-8 rounded-full bg-[#e9e4de] md:block" />
-        <span className="text-sm">
-          <span className="hidden text-muted-foreground md:inline">Your own AI film crew · </span>
-          <b className="text-base font-semibold">{site.price}</b> <span className="text-muted-foreground">{site.priceNote}</span>
+        <span className="flex items-center gap-2 text-sm">
+          <span className="hidden text-muted-foreground md:inline">Your own AI film crew ·</span>
+          {site.compareAt && <s className="text-dim">{site.compareAt}</s>}
+          <b className="text-base font-semibold">{site.price}</b>
+          <span className="hidden text-muted-foreground sm:inline">{site.priceNote}</span>
+          {savePct > 0 && <span className="rounded-full bg-mint/15 px-2 py-0.5 text-xs font-semibold text-mint">-{savePct}%</span>}
         </span>
-        <a href={buyHref} {...ext} className="inline-flex items-center gap-1.5 rounded-xl bg-crab px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-px md:rounded-full">
-          Get access <ArrowRight className="size-4" />
+        <a
+          href={buyHref}
+          {...ext}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#ff6a52] to-crab px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-[0_1px_0_rgb(255_255_255/0.35)_inset,0_8px_24px_-6px_rgb(255_75_62/0.8)] transition-transform hover:-translate-y-px md:rounded-full"
+        >
+          Get the pipeline <ArrowRight className="size-4" />
         </a>
       </div>
     </div>

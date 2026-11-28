@@ -1,9 +1,8 @@
-import { facts, site } from "@/config/site"
-import { Check, Clapperboard, Mic, Play, Sparkles } from "lucide-react"
-import { BuyButton } from "./buy"
+import { facts, savePct, site } from "@/config/site"
+import { ArrowRight, Clapperboard, Mic, Play, Sparkles } from "lucide-react"
+import { BuyButton, Reassure } from "./buy"
 import { Countdown } from "./countdown"
 import { CountUp, Parallax } from "./motion-bits"
-import { Pill } from "./section"
 
 const stats = [
   [facts.agents, "AI agent roles"],
@@ -26,7 +25,14 @@ export function Hero() {
         {/* copy */}
         <div>
           <div className="rise" style={{ animationDelay: "0ms" }}>
-            <Pill dot="bg-mint text-mint">AI video pipeline for Claude Code + Blender</Pill>
+            <a
+              href="#pricing"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1 pr-3 pl-1 text-[13px] font-medium text-muted-foreground backdrop-blur transition-colors hover:border-white/20 hover:text-foreground"
+            >
+              <span className="shrink-0 rounded-full bg-crab px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-white">{savePct ? `Save ${savePct}%` : "New"}</span>
+              AI video pipeline for Claude Code + Blender
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </a>
           </div>
           <div className="rise" style={{ animationDelay: "50ms" }}>
             <h1 className="h-display mt-6 text-[46px] sm:text-[68px] lg:text-[80px]">
@@ -52,6 +58,7 @@ export function Hero() {
               Watch examples
             </a>
           </div>
+          <Reassure className="rise mt-4" />
           <Countdown className="mt-4 text-sm text-muted-foreground" />
 
           <div className="rise" style={{ animationDelay: "200ms" }}>
@@ -66,15 +73,7 @@ export function Hero() {
                 </div>
               ))}
             </dl>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-              {["One-time payment", "Instant access through Whop", "Runs on your own PC"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <Check className="size-4 text-mint" strokeWidth={3} />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs text-dim">
+            <p className="mt-5 text-xs text-dim">
               Needs a Windows PC, Claude Code (Claude Pro or Max) and ElevenLabs, which are not included. Results not guaranteed.{" "}
               <a href="#needs" className="text-muted-foreground underline-offset-2 hover:underline">
                 Details →

@@ -1,6 +1,6 @@
 import { facts, site } from "@/config/site"
 import { BadgeCheck, Check, Clock, Cpu, Infinity as InfinityIcon, KeyRound, Lock, Wrench, Zap } from "lucide-react"
-import { BuyButton } from "./buy"
+import { BuyButton, SaveChip } from "./buy"
 import { Countdown } from "./countdown"
 import { Reveal } from "./reveal"
 import { Section, SectionHeading } from "./section"
@@ -28,14 +28,17 @@ export function Pricing() {
       <SectionHeading pill="Pricing" title="One payment." sub="Your own studio, for good." />
 
       <div className="relative mt-16 grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <Reveal className="relative rounded-[32px] bg-gradient-to-b from-crab/60 via-crab/15 to-white/5 p-px">
+        <Reveal className="relative rounded-[32px] bg-gradient-to-b from-crab via-crab/30 to-sun/20 p-px shadow-[0_30px_100px_-30px_rgb(255_75_62/0.6)]">
           <div className="relative overflow-hidden rounded-[31px] bg-panel p-7 sm:p-9">
             <div className="studs absolute inset-0 opacity-40" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/renders/hero_wubbo_alt.webp" alt="" loading="lazy" className="pointer-events-none absolute -top-4 -right-10 hidden w-56 object-contain opacity-95 drop-shadow-[0_20px_30px_rgb(0_0_0/0.7)] sm:block" />
             <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full bg-crab/15 px-3 py-1 text-xs font-semibold text-crab">
-                {site.compareAt ? site.offerText : "Full access"}
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full bg-crab/15 px-3 py-1 text-xs font-semibold text-crab">
+                  {site.compareAt ? site.offerText : "Full access"}
+                </span>
+                <SaveChip className="py-1" />
               </span>
               <h3 className="mt-4 text-2xl font-semibold tracking-tight">{site.brand} pipeline</h3>
               <p className="mt-1 text-muted-foreground">Complete pipeline + asset library</p>
@@ -55,7 +58,7 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <BuyButton className="mt-8 w-full justify-between" />
+              <BuyButton className="mt-8 w-full justify-between">Get instant access</BuyButton>
               {site.guarantee && (
                 <p className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-mint/25 bg-mint/10 px-4 py-3 text-sm font-medium text-mint">
                   <BadgeCheck className="size-4" /> {site.guarantee}
@@ -103,6 +106,27 @@ export function Pricing() {
           </ul>
         </Reveal>
       </div>
+
+      {/* what happens after you buy */}
+      <Reveal delay={0.12} className="relative mt-6">
+        <ol className="grid gap-3 sm:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.t} className="flex gap-4 rounded-3xl border border-white/8 bg-panel/80 p-5 backdrop-blur">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-crab/15 text-sm font-semibold text-crab">{i + 1}</span>
+              <div>
+                <h4 className="font-semibold">{s.t}</h4>
+                <p className="mt-0.5 text-pretty text-sm text-muted-foreground">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
     </Section>
   )
 }
+
+const steps = [
+  { t: "Pay once on Whop", d: "Secure checkout. No subscription to this pipeline." },
+  { t: "Log in at whop.com", d: "Use the email you bought with. Your access is there right away." },
+  { t: "Set up and make a short", d: "Follow the setup guide, then pitch your first idea to the crew." },
+]

@@ -153,6 +153,12 @@ body::after {
 @keyframes blink {
   to { visibility: hidden; }
 }
+/* soft pulsing halo behind the main buy buttons */
+.cta-glow { animation: cta-pulse 2.8s ease-in-out infinite; }
+@keyframes cta-pulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgb(255 90 60 / 0.25)); }
+  50% { filter: drop-shadow(0 0 22px rgb(255 90 60 / 0.55)); }
+}
 
 @layer utilities {
   /* faint block-stud dot grid used behind sections */

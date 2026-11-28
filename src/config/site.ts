@@ -40,6 +40,10 @@ export const site = {
 export const buyHref = site.whopCheckoutUrl || site.whopStoreUrl || "#pricing"
 export const buyIsExternal = buyHref.startsWith("http")
 
+// Percent saved vs. compareAt, e.g. 20 for $23.75 → $19. 0 when there's no compareAt.
+const num = (s: string) => parseFloat(s.replace(/[^0-9.]/g, ""))
+export const savePct = site.compareAt ? Math.round((1 - num(site.price) / num(site.compareAt)) * 100) : 0
+
 // Facts about the pipeline, counted from the repo on 2026-11-28.
 export const facts = {
   agents: 8,

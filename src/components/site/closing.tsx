@@ -1,5 +1,5 @@
 import { site } from "@/config/site"
-import { BuyButton } from "./buy"
+import { BuyButton, Reassure } from "./buy"
 import { Countdown } from "./countdown"
 import { Reveal } from "./reveal"
 
@@ -42,7 +42,8 @@ export function FinalCta() {
           </h2>
         </Reveal>
         <Reveal delay={0.08} className="mt-10 flex flex-col items-center gap-3">
-          <BuyButton />
+          <BuyButton>Start your studio</BuyButton>
+          <Reassure center />
           <Countdown className="text-sm text-muted-foreground" />
         </Reveal>
         <Reveal delay={0.12} y={40} className="relative mx-auto mt-12 max-w-[980px]">

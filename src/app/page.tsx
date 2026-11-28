@@ -1,3 +1,4 @@
+import { InlineCta } from "@/components/site/buy"
 import { BuyBar } from "@/components/site/buy-bar"
 import { FinalCta, Footer, Results } from "@/components/site/closing"
 import { Compare } from "@/components/site/compare"
@@ -29,11 +30,14 @@ export default function Home() {
         <Results />
         <Examples />
         <Journey />
+        <InlineCta title="Want this crew making your shorts?" sub="Get the same pipeline that made every clip on this page." />
         <FullShort />
         <Studio />
         <Pipeline />
+        <InlineCta title="The whole pipeline, ready to run." sub="Agents, Blender tools and the asset library in one package." />
         <Compare />
         <Crew />
+        <InlineCta title="Hire the whole crew for one price." sub="No monthly fee for the pipeline. Pay once, keep it." cta="Hire the crew" />
         <Included />
         <Pricing />
         <Faq />

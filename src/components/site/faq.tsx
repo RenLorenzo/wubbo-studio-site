@@ -2,6 +2,7 @@
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { site } from "@/config/site"
+import { BuyButton } from "./buy"
 import { Section, SectionHeading } from "./section"
 
 const faqs: [string, React.ReactNode][] = [
@@ -49,6 +50,15 @@ export function Faq() {
             </AccordionItem>
           ))}
         </Accordion>
+        <div className="mt-8 flex flex-col items-center gap-4 rounded-3xl border border-white/8 bg-panel p-6 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <p className="font-semibold">Ready to make your first short?</p>
+            <p className="text-sm text-muted-foreground">
+              {site.price} {site.priceNote}. Instant access through Whop.
+            </p>
+          </div>
+          <BuyButton size="md">Get the pipeline</BuyButton>
+        </div>
       </div>
     </Section>
   )
