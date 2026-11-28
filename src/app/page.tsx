@@ -1,5 +1,6 @@
 import { InlineCta } from "@/components/site/buy"
 import { BuyBar } from "@/components/site/buy-bar"
+import { FilmTicker } from "@/components/site/cinema"
 import { FinalCta, Footer, Results } from "@/components/site/closing"
 import { Compare } from "@/components/site/compare"
 import { Crew } from "@/components/site/crew"
@@ -34,6 +35,7 @@ export default function Home() {
         <InlineCta title="Want this crew making your shorts?" sub="Get the same pipeline that made every clip on this page." />
         <FullShort />
         <Studio />
+        <FilmTicker words={["Pitch", "Write", "Voice", "Build", "Animate", "Light", "Caption", "Render"]} />
         <Pipeline />
         <InlineCta title="The whole pipeline, ready to run." sub="Agents, Blender tools and the asset library in one package." />
         <Compare />

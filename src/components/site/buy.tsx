@@ -28,7 +28,7 @@ export function BuyButton({
         "focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sun",
         size === "sm" && "h-9 px-4 text-sm",
         size === "md" && "h-11 px-5 text-[15px]",
-        size === "lg" && "h-14 pl-6 pr-2 text-[17px]",
+        size === "lg" && "magnet h-14 pl-6 pr-2 text-[17px]",
         className,
       )}
     >

@@ -1,6 +1,7 @@
 import { facts, savePct, site } from "@/config/site"
 import { ArrowRight, Clapperboard, Mic, Play, Sparkles } from "lucide-react"
 import { BuyButton, Reassure } from "./buy"
+import { BrickText, Viewfinder } from "./cinema"
 import { Countdown } from "./countdown"
 import { CountUp, Parallax } from "./motion-bits"
 
@@ -36,10 +37,12 @@ export function Hero() {
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
-          <div className="rise" style={{ animationDelay: "50ms" }}>
+          <div>
             <h1 className="h-display mt-6 text-[48px] sm:text-[72px] lg:text-[84px]">
-              <span className="text-metal">One idea in.</span>
-              <span className="text-fire block pb-2">A finished 3D short out.</span>
+              <BrickText text="One idea in." delay={0.15} className="block" />
+              <span className="rise text-fire block pb-2" style={{ animationDelay: "650ms" }}>
+                A finished 3D short out.
+              </span>
             </h1>
           </div>
           <div className="rise" style={{ animationDelay: "100ms" }}>
@@ -100,6 +103,9 @@ function Glass({ className, children }: { className?: string; children: React.Re
 function HeroArt() {
   return (
     <div className="rise relative mx-auto aspect-[4/5] w-full max-w-[520px]" style={{ animationDelay: "100ms" }}>
+      <Viewfinder className="absolute inset-0">
+      {/* monitor glass behind the frame */}
+      <div aria-hidden className="absolute inset-[3%] rounded-[28px] border border-white/[0.06] bg-[radial-gradient(120%_90%_at_50%_0%,rgb(255_255_255/0.05),transparent_60%)]" />
       {/* spotlight + stage */}
       <div aria-hidden className="absolute inset-x-[8%] top-[6%] bottom-[10%] rounded-full bg-[radial-gradient(closest-side,rgb(255_120_80/0.35),transparent)]" />
       <div aria-hidden className="absolute inset-x-[14%] bottom-[5%] h-[12%] rounded-[50%] border border-crab/40 bg-[radial-gradient(closest-side,rgb(255_75_62/0.35),transparent)] shadow-[0_0_60px_rgb(255_75_62/0.35)]" />
@@ -118,7 +124,7 @@ function HeroArt() {
       </Parallax>
 
       {/* floating UI */}
-      <Glass className="animate-float top-[2%] -left-1 w-44 sm:top-[6%] sm:-left-6 sm:w-52">
+      <Glass className="animate-float top-[13%] -left-1 w-44 sm:top-[15%] sm:-left-6 sm:w-52">
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <Mic className="size-3.5 text-sky" /> Voice-over
           <span className="ml-auto rounded-full bg-mint/15 px-2 py-0.5 text-[10px] font-semibold text-mint">approved</span>
@@ -164,6 +170,7 @@ function HeroArt() {
           <span className="text-crab">&gt;</span> /ideas
         </div>
       </Glass>
+      </Viewfinder>
       <span className="sr-only">{site.brand}</span>
     </div>
   )

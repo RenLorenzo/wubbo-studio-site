@@ -1,5 +1,5 @@
 import { facts, site } from "@/config/site"
-import { BadgeCheck, Check, Clock, Cpu, Infinity as InfinityIcon, KeyRound, Lock, Wrench, Zap } from "lucide-react"
+import { BadgeCheck, Check, Clock, Cpu, Infinity as InfinityIcon, KeyRound, Lock, Ticket, Wrench, Zap } from "lucide-react"
 import { BuyButton, SaveChip } from "./buy"
 import { Countdown } from "./countdown"
 import { Reveal } from "./reveal"
@@ -28,12 +28,17 @@ export function Pricing() {
       <SectionHeading pill="Pricing" title="One payment." sub="Your own studio, for good." />
 
       <div className="relative mt-16 grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <Reveal className="border-spin relative rounded-[32px] bg-gradient-to-b from-crab via-crab/30 to-sun/20 p-px shadow-[0_30px_100px_-30px_rgb(255_75_62/0.6)]">
-          <div className="spot relative overflow-hidden rounded-[31px] bg-panel p-7 sm:p-9">
+        <Reveal className="relative">
+         <div className="[filter:drop-shadow(0_30px_50px_rgb(255_75_62/0.28))]">
+          <div className="ticket border-spin relative rounded-[32px] bg-gradient-to-b from-crab via-crab/30 to-sun/20 p-px">
+          <div className="spot relative overflow-hidden rounded-[31px] bg-panel">
             <div className="studs absolute inset-0 opacity-40" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/renders/hero_wubbo_alt.webp" alt="" loading="lazy" className="pointer-events-none absolute -top-4 -right-10 hidden w-56 object-contain opacity-95 drop-shadow-[0_20px_30px_rgb(0_0_0/0.7)] sm:block" />
-            <div className="relative">
+            <div className="relative p-7 sm:p-9">
+              <p className="label-mono mb-4 flex items-center gap-2 text-muted-foreground">
+                <Ticket className="size-3.5 text-crab" /> Admit one · Lifetime pass
+              </p>
               <span className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-2 rounded-full bg-crab/15 px-3 py-1 text-xs font-semibold text-crab">
                   {site.compareAt ? site.offerText : "Full access"}
@@ -87,7 +92,25 @@ export function Pricing() {
                 </span>
               </p>
             </div>
+
+            {/* perforation + tear-off stub (height must match --stub in .ticket) */}
+            <div aria-hidden className="relative mx-6 border-t-2 border-dashed border-white/15" />
+            <div className="relative flex h-[148px] items-center justify-between gap-4 px-7 sm:px-9">
+              <div className="min-w-0">
+                <p className="label-mono text-crab">Admit one</p>
+                <p className="font-heading mt-1 text-2xl font-semibold tracking-tight">{site.brand}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {site.price} {site.priceNote} · Seat: director&apos;s chair
+                </p>
+              </div>
+              <div aria-hidden className="shrink-0 text-right">
+                <div className="barcode h-12 w-24 text-white/70 sm:w-36" />
+                <p className="label-mono mt-2 !text-[10px] text-dim">WS · 0019</p>
+              </div>
+            </div>
           </div>
+          </div>
+         </div>
         </Reveal>
 
         <Reveal delay={0.08} id="needs" className="spot scroll-mt-28 rounded-[32px] border border-white/8 bg-panel/80 p-7 backdrop-blur sm:p-9">

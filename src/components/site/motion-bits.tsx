@@ -14,7 +14,19 @@ export function ScrollProgress() {
 export function Spotlight() {
   useEffect(() => {
     let last: HTMLElement | null = null
+    let lastMagnet: HTMLElement | null = null
+    const fine = matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches
     const on = (e: PointerEvent) => {
+      // magnetic buttons: lean toward the cursor while hovered
+      if (fine) {
+        const m = (e.target as Element | null)?.closest?.(".magnet") as HTMLElement | null
+        if (lastMagnet && lastMagnet !== m) lastMagnet.style.transform = ""
+        lastMagnet = m
+        if (m) {
+          const r = m.getBoundingClientRect()
+          m.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.15}px, ${(e.clientY - (r.top + r.height / 2)) * 0.3}px)`
+        }
+      }
       const el = (e.target as Element | null)?.closest?.(".spot") as HTMLElement | null
       if (last && last !== el) last.style.setProperty("--spot-o", "0")
       last = el

@@ -38,7 +38,7 @@ export function SectionHeading({
     <div className={cn(center ? "mx-auto text-center" : "", "max-w-3xl", className)}>
       {pill && (
         <Reveal>
-          <Pill className="mb-5">{pill}</Pill>
+          <Pill className="scene-pill mb-5">{pill}</Pill>
         </Reveal>
       )}
       <h2 className="h-section text-[40px] sm:text-5xl lg:text-[64px]">

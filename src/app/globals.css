@@ -157,6 +157,44 @@ body::after {
 @keyframes blink {
   to { visibility: hidden; }
 }
+/* outlined giant words in the film ticker */
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.4);
+}
+/* end credits roll (list is doubled, so -50% loops seamlessly) */
+@keyframes credits {
+  to { transform: translateY(-50%); }
+}
+.animate-credits { animation: credits 38s linear infinite; }
+.animate-credits:hover { animation-play-state: paused; }
+
+/* scene numbers on section labels: SC.01, SC.02 … */
+main { counter-reset: scene; }
+.scene-pill { counter-increment: scene; }
+.scene-pill::before {
+  content: "SC." counter(scene, decimal-leading-zero);
+  color: var(--crab);
+  padding-right: 0.55em;
+  margin-right: 0.1em;
+  border-right: 1px solid rgb(255 255 255 / 0.15);
+}
+
+/* cinema ticket: notches cut out at the tear line (--stub from the bottom) */
+.ticket {
+  --stub: 148px;
+  --notch: 15px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub)), #0000 98%, #000) top left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub)), #0000 98%, #000) top right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub)), #0000 98%, #000) top left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub)), #0000 98%, #000) top right / 51% 100% no-repeat;
+}
+.barcode {
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 12px);
+}
+
 @keyframes fire-pan {
   to { background-position: 200% 0; }
 }
