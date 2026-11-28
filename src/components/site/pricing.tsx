@@ -28,8 +28,8 @@ export function Pricing() {
       <SectionHeading pill="Pricing" title="One payment." sub="Your own studio, for good." />
 
       <div className="relative mt-16 grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <Reveal className="relative rounded-[32px] bg-gradient-to-b from-crab via-crab/30 to-sun/20 p-px shadow-[0_30px_100px_-30px_rgb(255_75_62/0.6)]">
-          <div className="relative overflow-hidden rounded-[31px] bg-panel p-7 sm:p-9">
+        <Reveal className="border-spin relative rounded-[32px] bg-gradient-to-b from-crab via-crab/30 to-sun/20 p-px shadow-[0_30px_100px_-30px_rgb(255_75_62/0.6)]">
+          <div className="spot relative overflow-hidden rounded-[31px] bg-panel p-7 sm:p-9">
             <div className="studs absolute inset-0 opacity-40" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/renders/hero_wubbo_alt.webp" alt="" loading="lazy" className="pointer-events-none absolute -top-4 -right-10 hidden w-56 object-contain opacity-95 drop-shadow-[0_20px_30px_rgb(0_0_0/0.7)] sm:block" />
@@ -44,7 +44,7 @@ export function Pricing() {
               <p className="mt-1 text-muted-foreground">Complete pipeline + asset library</p>
               <p className="mt-6 flex items-baseline gap-3">
                 {site.compareAt && <s className="text-2xl text-dim">{site.compareAt}</s>}
-                <span className="text-7xl font-semibold tracking-[-0.05em]">{site.price}</span>
+                <span className="text-metal font-heading text-7xl font-semibold tracking-[-0.05em] sm:text-8xl">{site.price}</span>
                 <span className="text-muted-foreground">{site.priceNote}</span>
               </p>
               <Countdown className="mt-2 text-sm text-muted-foreground" />
@@ -90,7 +90,7 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08} id="needs" className="scroll-mt-28 rounded-[32px] border border-white/8 bg-panel/80 p-7 backdrop-blur sm:p-9">
+        <Reveal delay={0.08} id="needs" className="spot scroll-mt-28 rounded-[32px] border border-white/8 bg-panel/80 p-7 backdrop-blur sm:p-9">
           <h3 className="text-2xl font-semibold tracking-tight">Before you buy</h3>
           <p className="mt-1 text-muted-foreground">What you need, so there are no surprises.</p>
           <ul className="mt-6 space-y-5">
@@ -111,7 +111,7 @@ export function Pricing() {
       <Reveal delay={0.12} className="relative mt-6">
         <ol className="grid gap-3 sm:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.t} className="flex gap-4 rounded-3xl border border-white/8 bg-panel/80 p-5 backdrop-blur">
+            <li key={s.t} className="flex gap-4 spot rounded-3xl border border-white/8 bg-panel/80 p-5 backdrop-blur transition-colors hover:border-white/15">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-crab/15 text-sm font-semibold text-crab">{i + 1}</span>
               <div>
                 <h4 className="font-semibold">{s.t}</h4>

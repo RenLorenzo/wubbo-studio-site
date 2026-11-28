@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Open Runde", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-heading: var(--font-display), var(--font-inter), system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -95,8 +95,12 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.011em;
     overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -153,6 +157,25 @@ body::after {
 @keyframes blink {
   to { visibility: hidden; }
 }
+@keyframes fire-pan {
+  to { background-position: 200% 0; }
+}
+@property --spin {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-border {
+  to { --spin: 360deg; }
+}
+/* slow drifting glow blobs behind the hero */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6%, 4%) scale(1.08); }
+  66% { transform: translate(-5%, 6%) scale(0.95); }
+}
+.animate-drift { animation: drift 18s ease-in-out infinite; }
+.animate-drift-slow { animation: drift 26s ease-in-out infinite reverse; }
 /* soft pulsing halo behind the main buy buttons */
 .cta-glow { animation: cta-pulse 2.8s ease-in-out infinite; }
 @keyframes cta-pulse {
@@ -172,16 +195,77 @@ body::after {
 
   /* two-tone headline: second line muted */
   .h-display {
+    font-family: var(--font-heading);
     font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
     text-wrap: balance;
   }
   .h-section {
+    font-family: var(--font-heading);
     font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    letter-spacing: -0.04em;
+    line-height: 1;
     text-wrap: balance;
+  }
+  /* silver headline text, like Algrow's hero */
+  .text-metal {
+    background: linear-gradient(180deg, #ffffff 0%, #f1ece6 45%, #a8a09a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* moving warm gradient + soft glow for accent words (Pikzels-style glow) */
+  .text-fire {
+    background: linear-gradient(90deg, #ff4b3e, #ff7a45, #ffd23f, #ff7a45, #ff4b3e);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 28px rgb(255 90 60 / 0.35));
+    animation: fire-pan 6s linear infinite;
+  }
+  /* small monospace label, Algrow-style */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  /* mouse-follow highlight on cards (needs <Spotlight /> on the page) */
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spot-o, 0);
+    transition: opacity 0.3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.07), transparent 45%);
+  }
+  /* rotating light around a card's border */
+  .border-spin {
+    position: relative;
+    isolation: isolate;
+  }
+  .border-spin::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--spin, 0deg), transparent 0deg, #ff4b3e 60deg, #ffd23f 110deg, transparent 170deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin-border 5s linear infinite;
   }
   .text-pretty { text-wrap: pretty; }
   /* soft inner highlight + texture for cards */

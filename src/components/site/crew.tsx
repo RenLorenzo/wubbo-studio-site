@@ -54,7 +54,7 @@ export function Crew() {
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-2">
           {crew.map((c, i) => (
-            <Reveal key={c.id} delay={(i % 2) * 0.06} className="group overflow-hidden rounded-3xl border border-white/8 bg-panel transition-colors hover:border-white/15">
+            <Reveal key={c.id} delay={(i % 2) * 0.06} className="spot group overflow-hidden rounded-3xl border border-white/8 bg-panel transition-colors duration-300 hover:border-white/15 transition-colors hover:border-white/15">
               <div className={cn("relative aspect-[5/4] overflow-hidden bg-gradient-to-b to-transparent", c.tint)}>
                 <div className="studs absolute inset-0 opacity-50" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}

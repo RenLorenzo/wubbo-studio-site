@@ -37,8 +37,8 @@ export function FinalCta() {
       <div className="relative mx-auto max-w-[1100px] text-center">
         <Reveal>
           <h2 className="h-display text-[44px] sm:text-6xl lg:text-[76px]">
-            Your first short
-            <span className="block text-dim">starts with one idea.</span>
+            <span className="text-metal">Your first short</span>
+            <span className="text-fire block pb-2">starts with one idea.</span>
           </h2>
         </Reveal>
         <Reveal delay={0.08} className="mt-10 flex flex-col items-center gap-3">

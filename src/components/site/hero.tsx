@@ -17,8 +17,10 @@ export function Hero() {
       {/* background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="studs fade-b absolute inset-0" />
-        <div className="absolute -top-40 right-[-10%] h-[720px] w-[720px] rounded-full bg-crab/25 blur-[140px]" />
-        <div className="absolute top-[30%] left-[-15%] h-[520px] w-[520px] rounded-full bg-sun/10 blur-[140px]" />
+        <div className="animate-drift absolute -top-40 right-[-10%] h-[720px] w-[720px] rounded-full bg-crab/25 blur-[140px]" />
+        <div className="animate-drift-slow absolute top-[30%] left-[-15%] h-[520px] w-[520px] rounded-full bg-sun/10 blur-[140px]" />
+        {/* light beam from the top, like Algrow's hero */}
+        <div className="absolute inset-x-0 top-0 mx-auto h-[420px] max-w-[900px] bg-[radial-gradient(ellipse_at_top,rgb(255_255_255/0.08),transparent_65%)]" />
       </div>
 
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
@@ -35,11 +37,9 @@ export function Hero() {
             </a>
           </div>
           <div className="rise" style={{ animationDelay: "50ms" }}>
-            <h1 className="h-display mt-6 text-[46px] sm:text-[68px] lg:text-[80px]">
-              One idea in.
-              <span className="block bg-gradient-to-r from-crab via-[#ff7a45] to-sun bg-clip-text pb-2 text-transparent">
-                A finished 3D short out.
-              </span>
+            <h1 className="h-display mt-6 text-[48px] sm:text-[72px] lg:text-[84px]">
+              <span className="text-metal">One idea in.</span>
+              <span className="text-fire block pb-2">A finished 3D short out.</span>
             </h1>
           </div>
           <div className="rise" style={{ animationDelay: "100ms" }}>
@@ -66,10 +66,10 @@ export function Hero() {
               {stats.map(([n, label]) => (
                 <div key={label} className="px-3 text-center sm:px-4">
                   <dt className="sr-only">{label}</dt>
-                  <dd className="text-2xl font-semibold tracking-tight text-sun tabular-nums sm:text-[28px]">
+                  <dd className="font-heading text-2xl font-semibold tracking-tight text-sun tabular-nums sm:text-[30px]">
                     <CountUp to={n} />
                   </dd>
-                  <dd className="mt-0.5 text-[11px] leading-tight text-muted-foreground sm:text-xs">{label}</dd>
+                  <dd className="label-mono mt-1 !text-[10px] leading-tight !tracking-[0.08em] text-muted-foreground">{label}</dd>
                 </div>
               ))}
             </dl>

@@ -16,7 +16,7 @@ function Who({ agent }: { agent?: boolean }) {
 
 function Card({ n, agent, title, text, children, delay }: { n: number; agent?: boolean; title: string; text: string; children: React.ReactNode; delay: number }) {
   return (
-    <Reveal delay={delay} className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-panel">
+    <Reveal delay={delay} className="spot group relative flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-panel transition-colors duration-300 hover:border-white/15">
       <div className="relative h-64 overflow-hidden border-b border-white/6 bg-[radial-gradient(120%_80%_at_50%_0%,rgb(255_255_255/0.05),transparent)] p-5">
         <div className="studs absolute inset-0 opacity-60" />
         <div className="relative h-full">{children}</div>

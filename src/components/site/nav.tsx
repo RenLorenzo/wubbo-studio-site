@@ -26,7 +26,7 @@ export function Nav() {
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+    <header className="rise fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <div
         className={cn(
           "mx-auto flex h-14 max-w-[1200px] items-center gap-4 rounded-full border border-white/10 pl-2 pr-2 backdrop-blur-xl transition-all duration-300",
@@ -39,13 +39,13 @@ export function Nav() {
           <span className="whitespace-nowrap max-[400px]:hidden">{site.brand}</span>
         </a>
 
-        <nav aria-label="Main" className="mx-auto hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="mx-auto hidden items-center gap-0.5 xl:flex">
           {links.map(([label, href]) => (
             <a
               key={href}
               href={href}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm transition-colors hover:bg-white/5 hover:text-foreground",
+                "rounded-full px-3 py-2 text-sm whitespace-nowrap transition-colors hover:bg-white/5 hover:text-foreground",
                 href === "#pricing" ? "font-medium text-foreground" : "text-muted-foreground",
               )}
             >
@@ -54,8 +54,8 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 lg:ml-0">
-          <a href={site.loginUrl} target="_blank" rel="noopener" className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground sm:block">
+        <div className="ml-auto flex items-center gap-1 xl:ml-0">
+          <a href={site.loginUrl} target="_blank" rel="noopener" className="hidden rounded-full px-3 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground sm:block">
             Log in
           </a>
           <a
@@ -68,7 +68,7 @@ export function Nav() {
           </a>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-white/5 hover:text-foreground lg:hidden"
+            className="grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-white/5 hover:text-foreground xl:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -79,7 +79,7 @@ export function Nav() {
       </div>
 
       {open && (
-        <nav aria-label="Mobile" className="mx-auto mt-2 grid max-w-[1200px] gap-1 rounded-3xl border border-white/10 bg-[#141211]/95 p-2 backdrop-blur-xl lg:hidden">
+        <nav aria-label="Mobile" className="mx-auto mt-2 grid max-w-[1200px] gap-1 rounded-3xl border border-white/10 bg-[#141211]/95 p-2 backdrop-blur-xl xl:hidden">
           {links.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 text-[15px] font-medium hover:bg-white/5">
               {label}

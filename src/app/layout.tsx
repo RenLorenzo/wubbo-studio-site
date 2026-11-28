@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next"
-import "@fontsource/open-runde/400.css"
-import "@fontsource/open-runde/500.css"
-import "@fontsource/open-runde/600.css"
-import "@fontsource/open-runde/700.css"
+import { Inter, Instrument_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { site } from "@/config/site"
+
+// Same pairing as algrow.online: Instrument Sans headlines, Inter body, JetBrains Mono labels.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
+const display = Instrument_Sans({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" })
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" })
 
 const title = `${site.brand} · The AI pipeline for 3D Roblox-style story shorts`
 const description =
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${inter.variable} ${display.variable} ${mono.variable}`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   )

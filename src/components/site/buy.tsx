@@ -76,7 +76,7 @@ export function InlineCta({ title, sub, cta = "Get the pipeline" }: { title: str
   return (
     <section aria-label="Get the pipeline" className="px-4 py-6 sm:px-6">
       <Reveal className="relative mx-auto max-w-[1000px] overflow-hidden rounded-[28px] bg-gradient-to-r from-crab/50 via-white/10 to-sun/30 p-px">
-        <div className="relative flex flex-col items-center gap-6 overflow-hidden rounded-[27px] bg-panel px-6 py-8 text-center sm:px-10 md:flex-row md:text-left">
+        <div className="spot relative flex flex-col items-center gap-6 overflow-hidden rounded-[27px] bg-panel px-6 py-8 text-center sm:px-10 md:flex-row md:text-left">
           <div aria-hidden className="studs absolute inset-0 opacity-40" />
           <div aria-hidden className="absolute -right-20 -bottom-24 h-64 w-64 rounded-full bg-crab/25 blur-[90px]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -10,6 +10,26 @@ export function ScrollProgress() {
   return <motion.div aria-hidden style={{ scaleX: x }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-crab via-[#ff8a45] to-sun" />
 }
 
+/** Feeds the pointer position to the hovered `.spot` card so its highlight follows the mouse. */
+export function Spotlight() {
+  useEffect(() => {
+    let last: HTMLElement | null = null
+    const on = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.(".spot") as HTMLElement | null
+      if (last && last !== el) last.style.setProperty("--spot-o", "0")
+      last = el
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`)
+      el.style.setProperty("--my", `${e.clientY - r.top}px`)
+      el.style.setProperty("--spot-o", "1")
+    }
+    window.addEventListener("pointermove", on, { passive: true })
+    return () => window.removeEventListener("pointermove", on)
+  }, [])
+  return null
+}
+
 /** Counts up from 0 when it scrolls into view. */
 export function CountUp({ to, className }: { to: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -29,14 +49,14 @@ export function CountUp({ to, className }: { to: number; className?: string }) {
 }
 
 /** Splits text into words that rise in one after another. */
-export function Words({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+export function Words({ text, className, wordClassName, delay = 0 }: { text: string; className?: string; wordClassName?: string; delay?: number }) {
   const reduce = useReducedMotion()
   return (
     <span className={className}>
       {text.split(" ").map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
           <motion.span
-            className="inline-block"
+            className={`inline-block ${wordClassName ?? ""}`}
             initial={reduce ? false : { y: "105%" }}
             whileInView={{ y: "0%" }}
             viewport={{ once: true, margin: "0px 0px -40px 0px" }}

@@ -38,8 +38,8 @@ export function BuyBar() {
       <div className="flex items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#1a1716]/85 py-2 pr-2 pl-4 shadow-[0_20px_60px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl md:rounded-full md:pl-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/media/wubbo.png" alt="" className="hidden size-8 rounded-full bg-[#e9e4de] md:block" />
-        <span className="flex items-center gap-2 text-sm">
-          <span className="hidden text-muted-foreground md:inline">Your own AI film crew ·</span>
+        <span className="flex items-center gap-2 text-sm whitespace-nowrap">
+          <span className="hidden text-muted-foreground lg:inline">Your own AI film crew ·</span>
           {site.compareAt && <s className="text-dim">{site.compareAt}</s>}
           <b className="text-base font-semibold">{site.price}</b>
           <span className="hidden text-muted-foreground sm:inline">{site.priceNote}</span>

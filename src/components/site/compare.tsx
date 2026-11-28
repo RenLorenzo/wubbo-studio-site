@@ -18,7 +18,7 @@ export function Compare() {
   return (
     <Section id="compare">
       <SectionHeading pill="Why it's worth it" title="The old way vs." sub="your own AI studio." />
-      <Reveal className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-panel">
+      <Reveal className="spot mx-auto mt-14 max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-panel">
         <div className="grid grid-cols-[1.1fr_1fr_1fr] border-b border-white/8 text-xs font-semibold tracking-wide uppercase sm:text-sm">
           <div className="p-4 text-dim sm:p-5" />
           <div className="border-l border-white/8 p-4 text-muted-foreground sm:p-5">By hand</div>

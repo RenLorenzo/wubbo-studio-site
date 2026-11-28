@@ -17,7 +17,7 @@ export function Included() {
       <SectionHeading pill="What you get" title="Everything we use." sub="Ready to run." lead="The same pipeline and library we make our own shorts with, plus the guides to set it up." />
 
       <div className="mt-16 grid gap-4 lg:grid-cols-3">
-        <Reveal className="rounded-3xl border border-white/8 bg-panel p-6 lg:row-span-2">
+        <Reveal className="spot rounded-3xl border border-white/8 bg-panel transition-colors duration-300 hover:border-white/15 p-6 lg:row-span-2">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Terminal className="size-4 text-crab" /> Slash commands
           </div>
@@ -36,7 +36,7 @@ export function Included() {
           </ul>
         </Reveal>
 
-        <Reveal delay={0.05} className="relative overflow-hidden rounded-3xl border border-white/8 bg-panel p-6">
+        <Reveal delay={0.05} className="spot relative overflow-hidden rounded-3xl border border-white/8 bg-panel transition-colors duration-300 hover:border-white/15 p-6">
           <h3 className="text-xl font-semibold tracking-tight">The full pipeline</h3>
           <p className="mt-1.5 text-[15px] text-muted-foreground">The Claude Code project: rules, agents, skills and tools.</p>
           <dl className="mt-6 grid grid-cols-3 gap-2 text-center">
@@ -53,7 +53,7 @@ export function Included() {
           </dl>
         </Reveal>
 
-        <Reveal delay={0.1} className="relative overflow-hidden rounded-3xl border border-white/8 bg-panel p-6">
+        <Reveal delay={0.1} className="spot relative overflow-hidden rounded-3xl border border-white/8 bg-panel transition-colors duration-300 hover:border-white/15 p-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/renders/prop_mic.webp" alt="" loading="lazy" className="pointer-events-none absolute -right-6 -bottom-6 w-40 object-contain opacity-90 drop-shadow-[0_14px_20px_rgb(0_0_0/0.6)]" />
           <h3 className="text-xl font-semibold tracking-tight">The asset library</h3>
@@ -79,7 +79,7 @@ export function Included() {
             { icon: <Cloud className="size-5 text-sun" />, t: "Cloud render kit", d: "Send the final render to a rented GPU when your PC should stay free." },
             { icon: <RefreshCw className="size-5 text-mint" />, t: "Free updates", d: "New tools, assets and fixes as the pipeline improves." },
           ].map((c, i) => (
-            <Reveal key={c.t} delay={0.05 * i} className="rounded-3xl border border-white/8 bg-panel p-6">
+            <Reveal key={c.t} delay={0.05 * i} className="spot rounded-3xl border border-white/8 bg-panel transition-colors duration-300 hover:border-white/15 p-6">
               <span className="grid size-10 place-items-center rounded-xl bg-white/5">{c.icon}</span>
               <h3 className="mt-4 text-lg font-semibold tracking-tight">{c.t}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{c.d}</p>

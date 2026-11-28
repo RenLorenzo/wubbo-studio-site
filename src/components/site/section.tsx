@@ -7,11 +7,11 @@ export function Pill({ children, className, dot = "bg-crab" }: { children: React
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[13px] font-medium text-muted-foreground backdrop-blur",
+        "label-mono inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-muted-foreground backdrop-blur",
         className,
       )}
     >
-      <span className={cn("size-1.5 rounded-full shadow-[0_0_10px_currentColor]", dot)} />
+      <span className={cn("size-1.5 animate-pulse rounded-full shadow-[0_0_10px_currentColor]", dot)} />
       {children}
     </span>
   )
@@ -42,7 +42,7 @@ export function SectionHeading({
         </Reveal>
       )}
       <h2 className="h-section text-[40px] sm:text-5xl lg:text-[64px]">
-        <Words text={title} className="block" />
+        <Words text={title} className="block" wordClassName="text-metal" />
         {sub && <Words text={sub} className="block text-dim" delay={0.12} />}
       </h2>
       {lead && (

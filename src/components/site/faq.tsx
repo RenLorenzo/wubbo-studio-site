@@ -44,7 +44,7 @@ export function Faq() {
       <div className="mx-auto mt-14 max-w-3xl">
         <Accordion className="gap-2.5">
           {items.map(([q, a], i) => (
-            <AccordionItem key={i} value={String(i)} className="rounded-2xl border border-white/8 bg-panel px-5 not-last:border-b">
+            <AccordionItem key={i} value={String(i)} className="spot rounded-2xl border border-white/8 bg-panel px-5 transition-colors hover:border-white/15 not-last:border-b">
               <AccordionTrigger className="py-5 text-base font-medium hover:no-underline sm:text-[17px]">{q}</AccordionTrigger>
               <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">{a}</AccordionContent>
             </AccordionItem>

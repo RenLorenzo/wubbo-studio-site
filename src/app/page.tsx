@@ -9,7 +9,7 @@ import { FullShort } from "@/components/site/full-short"
 import { Hero } from "@/components/site/hero"
 import { Included } from "@/components/site/included"
 import { Journey } from "@/components/site/journey"
-import { ScrollProgress } from "@/components/site/motion-bits"
+import { ScrollProgress, Spotlight } from "@/components/site/motion-bits"
 import { Nav } from "@/components/site/nav"
 import { Pipeline } from "@/components/site/pipeline"
 import { Pricing } from "@/components/site/pricing"
@@ -23,6 +23,7 @@ export default function Home() {
         Skip to content
       </a>
       <ScrollProgress />
+      <Spotlight />
       <Nav />
       <main id="main">
         <Hero />
