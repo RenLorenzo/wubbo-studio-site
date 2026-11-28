@@ -54,7 +54,7 @@ export function PromoFilm() {
   }
 
   return (
-    <section id="film" aria-label="Wubbo Studio launch film" className="relative px-4 pb-6 pt-2 sm:px-6">
+    <section id="film" aria-label="Wubbo Studio launch film" className="relative scroll-mt-24 px-4 pb-6 sm:px-6">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-8 mx-auto h-[70%] max-w-5xl rounded-full bg-crab/20 blur-[140px]" />
       <Reveal y={50} className="relative mx-auto max-w-[1200px]">
         <div className="group relative aspect-video overflow-hidden rounded-[18px] border border-white/10 bg-black shadow-[0_0_0_1px_rgb(255_255_255/0.04),0_40px_120px_-30px_rgb(255_75_62/0.35),0_60px_120px_-40px_rgb(0_0_0/0.95)] sm:rounded-[28px]">
