@@ -8,6 +8,7 @@ import { Examples } from "@/components/site/examples"
 import { Faq } from "@/components/site/faq"
 import { FullShort } from "@/components/site/full-short"
 import { Hero } from "@/components/site/hero"
+import { PromoFilm } from "@/components/site/promo-film"
 import { Included } from "@/components/site/included"
 import { Journey } from "@/components/site/journey"
 import { ScrollProgress, Spotlight } from "@/components/site/motion-bits"
@@ -28,6 +29,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <PromoFilm />
         <VideoWall />
         <Results />
         <Examples />

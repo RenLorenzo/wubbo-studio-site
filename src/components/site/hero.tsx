@@ -54,11 +54,11 @@ export function Hero() {
 
           <div className="rise mt-9 flex flex-wrap items-center gap-x-5 gap-y-4" style={{ animationDelay: "150ms" }}>
             <BuyButton />
-            <a href="#examples" className="group inline-flex items-center gap-2.5 rounded-full px-2 py-2 font-medium text-foreground/90 hover:text-foreground">
+            <a href="#film" className="group inline-flex items-center gap-2.5 rounded-full px-2 py-2 font-medium text-foreground/90 hover:text-foreground">
               <span className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5 transition-colors group-hover:bg-white/10">
                 <Play className="size-3.5 fill-current" />
               </span>
-              Watch examples
+              Watch the launch film
             </a>
           </div>
           <Reassure className="rise mt-4" />
