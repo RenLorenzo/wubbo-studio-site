@@ -61,6 +61,7 @@ export function Nav() {
           <a
             href={buyHref}
             {...(buyIsExternal ? { target: "_blank", rel: "noopener" } : {})}
+            data-checkout
             className="inline-flex h-10 items-center gap-2 rounded-full whitespace-nowrap bg-gradient-to-b from-[#ff6a52] to-crab pr-1.5 pl-4 text-sm font-semibold text-white shadow-[0_1px_0_rgb(255_255_255/0.35)_inset,0_8px_24px_-6px_rgb(255_75_62/0.8)] transition-transform hover:-translate-y-px"
           >
             Get access
@@ -91,6 +92,8 @@ export function Nav() {
           <a
             href={buyHref}
             {...(buyIsExternal ? { target: "_blank", rel: "noopener" } : {})}
+            data-checkout
+            onClick={() => setOpen(false)}
             className="mt-1 flex items-center justify-between rounded-2xl bg-crab px-4 py-3 text-[15px] font-semibold text-white"
           >
             Get the pipeline

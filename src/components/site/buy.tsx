@@ -21,6 +21,7 @@ export function BuyButton({
     <a
       href={buyHref}
       {...ext}
+      data-checkout
       className={cn(
         "cta-glow group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-b from-[#ff6a52] to-crab font-semibold text-white whitespace-nowrap",
         "shadow-[0_1px_0_rgb(255_255_255/0.4)_inset,0_0_0_1px_rgb(255_120_90/0.5),0_12px_36px_-6px_rgb(255_75_62/0.75)] transition-all duration-200",

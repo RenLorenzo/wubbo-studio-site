@@ -8,8 +8,15 @@ export const site = {
   url: "https://ecimortos.dev", // your live domain, e.g. "https://wubbostudio.com" (used for social previews)
 
   // WHOP ──────────────────────────────────────────────────────
-  // Whop dashboard → your product → Checkout links → copy link.
-  whopCheckoutUrl: "https://whop.com/ecimortos/products/full-pipeline/",
+  // Checkout link for the $19 plan. It sends buyers to /thanks after paying.
+  // Buy buttons open it in an embedded checkout on this site; this URL is the no-JavaScript fallback.
+  whopCheckoutUrl: "https://whop.com/checkout/ch_9VzCyztjAbI3Qn2/",
+  whopCheckoutConfig: "ch_9VzCyztjAbI3Qn2", // same link, used by the embedded checkout
+  whopAccountId: "biz_JVinOi0XvM65US", // for the Whop pixel (Whop dashboard → Websites)
+  whopProductId: "prod_m8BHDerhrnXxw",
+  whopPlanId: "plan_yWqy2HftZv4R8",
+  // The Whop product page (gallery, FAQ, reviews).
+  whopProductUrl: "https://whop.com/ecimortos/products/full-pipeline/",
   // Optional: your Whop store page (used when the checkout link is empty).
   whopStoreUrl: "https://whop.com/ecimortos/",
   // Buyers log in here to reach what they bought.
@@ -33,8 +40,8 @@ export const site = {
   // LEGAL / SUPPORT ───────────────────────────────────────────
   supportEmail: "",
   termsUrl: "",
-  privacyUrl: "",
-  refundUrl: "",
+  privacyUrl: "/privacy",
+  refundUrl: "/refund",
 }
 
 export const buyHref = site.whopCheckoutUrl || site.whopStoreUrl || "#pricing"

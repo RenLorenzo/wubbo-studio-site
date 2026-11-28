@@ -48,6 +48,7 @@ export function BuyBar() {
         <a
           href={buyHref}
           {...ext}
+          data-checkout
           className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#ff6a52] to-crab px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-[0_1px_0_rgb(255_255_255/0.35)_inset,0_8px_24px_-6px_rgb(255_75_62/0.8)] transition-transform hover:-translate-y-px md:rounded-full"
         >
           Get the pipeline <ArrowRight className="size-4" />

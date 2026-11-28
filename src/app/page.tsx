@@ -1,5 +1,6 @@
 import { InlineCta } from "@/components/site/buy"
 import { BuyBar } from "@/components/site/buy-bar"
+import { CheckoutModal } from "@/components/site/checkout-modal"
 import { FilmTicker } from "@/components/site/cinema"
 import { FinalCta, Footer, Results } from "@/components/site/closing"
 import { Compare } from "@/components/site/compare"
@@ -51,6 +52,7 @@ export default function Home() {
       </main>
       <Footer />
       <BuyBar />
+      <CheckoutModal />
     </>
   )
 }
