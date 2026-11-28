@@ -7,7 +7,8 @@ import { useEffect, useState } from "react"
 
 const links = [
   ["Examples", "#examples"],
-  ["How it works", "#how"],
+  ["Watch", "#watch"],
+  ["How it's made", "#journey"],
   ["Pipeline", "#pipeline"],
   ["AI crew", "#crew"],
   ["Pricing", "#pricing"],

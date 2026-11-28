@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils"
 import type { ReactNode } from "react"
+import { Words } from "./motion-bits"
 import { Reveal } from "./reveal"
 
 export function Pill({ children, className, dot = "bg-crab" }: { children: ReactNode; className?: string; dot?: string }) {
@@ -26,24 +27,30 @@ export function SectionHeading({
   className,
 }: {
   pill?: string
-  title: ReactNode
-  sub?: ReactNode
+  title: string
+  sub?: string
   lead?: ReactNode
   align?: "center" | "left"
   className?: string
 }) {
   const center = align === "center"
   return (
-    <Reveal className={cn(center ? "mx-auto text-center" : "", "max-w-3xl", className)}>
-      {pill && <Pill className="mb-5">{pill}</Pill>}
+    <div className={cn(center ? "mx-auto text-center" : "", "max-w-3xl", className)}>
+      {pill && (
+        <Reveal>
+          <Pill className="mb-5">{pill}</Pill>
+        </Reveal>
+      )}
       <h2 className="h-section text-[40px] sm:text-5xl lg:text-[64px]">
-        <span className="block">{title}</span>
-        {sub && <span className="block text-dim">{sub}</span>}
+        <Words text={title} className="block" />
+        {sub && <Words text={sub} className="block text-dim" delay={0.12} />}
       </h2>
       {lead && (
-        <p className={cn("mt-5 text-pretty text-lg text-muted-foreground sm:text-xl", center && "mx-auto max-w-2xl")}>{lead}</p>
+        <Reveal delay={0.15}>
+          <p className={cn("mt-5 text-pretty text-lg text-muted-foreground sm:text-xl", center && "mx-auto max-w-2xl")}>{lead}</p>
+        </Reveal>
       )}
-    </Reveal>
+    </div>
   )
 }
 

@@ -3,7 +3,7 @@
 import { useInView, useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
-const words = "In this world, every sneeze teleports you somewhere random.".split(" ")
+const words = "In this world, every pet is invisible. Every dog. Every cat.".split(" ")
 
 export function CaptionDemo() {
   const ref = useRef<HTMLDivElement>(null)

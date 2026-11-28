@@ -29,7 +29,7 @@ export function Results() {
 
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden px-4 pt-24 pb-28 sm:px-6">
+    <section id="final" className="relative overflow-hidden px-4 pt-24 pb-28 sm:px-6">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="studs fade-y absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 mx-auto h-[420px] max-w-4xl rounded-full bg-crab/25 blur-[140px]" />

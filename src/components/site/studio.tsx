@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils"
 import { useInView, useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
-import { Reveal } from "./reveal"
+import { TiltIn } from "./motion-bits"
 import { Section, SectionHeading } from "./section"
 
 type Line = { t: string; c?: string; indent?: boolean }
@@ -85,7 +85,7 @@ export function Studio() {
         lead="The agents report every step in Claude Code, and every shot lands as a preview with a review strip, so you always know what's done and what's next."
       />
 
-      <Reveal y={40} className="relative mt-16">
+      <TiltIn className="relative mt-16">
         <div aria-hidden className="absolute inset-x-[10%] -top-10 h-40 rounded-full bg-crab/20 blur-[90px]" />
         <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-panel shadow-[0_50px_120px_-30px_rgb(0_0_0/0.9)]">
           {/* window chrome */}
@@ -93,8 +93,8 @@ export function Studio() {
             <span className="size-3 rounded-full bg-[#ff5f57]" />
             <span className="size-3 rounded-full bg-[#febc2e]" />
             <span className="size-3 rounded-full bg-[#28c840]" />
-            <span className="ml-3 text-xs text-muted-foreground">never-touch-ground · 50 shots</span>
-            <span className="ml-auto hidden rounded-full bg-white/6 px-2.5 py-1 text-[11px] text-muted-foreground sm:block">board: 31 approved · 16 preview · 3 rendering</span>
+            <span className="ml-3 text-xs text-muted-foreground">my-channel · 3 shorts in progress</span>
+            <span className="ml-auto hidden rounded-full bg-white/6 px-2.5 py-1 text-[11px] text-muted-foreground sm:block">today: 31 approved · 16 preview · 3 rendering</span>
           </div>
 
           <div className="grid lg:grid-cols-[0.95fr_1.05fr]">
@@ -127,7 +127,7 @@ export function Studio() {
 
               <div className="mt-4 rounded-2xl border border-white/8 bg-panel-2 p-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold">Review strip · S07</span>
+                  <span className="font-semibold">Review strip · S14</span>
                   <span className="text-muted-foreground">25% preview</span>
                 </div>
                 <div className="mt-2.5 grid grid-cols-6 gap-1.5">
@@ -145,7 +145,7 @@ export function Studio() {
             </div>
           </div>
         </div>
-      </Reveal>
+      </TiltIn>
     </Section>
   )
 }

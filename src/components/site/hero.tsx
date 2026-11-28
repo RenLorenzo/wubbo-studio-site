@@ -2,6 +2,7 @@ import { facts, site } from "@/config/site"
 import { Check, Clapperboard, Mic, Play, Sparkles } from "lucide-react"
 import { BuyButton } from "./buy"
 import { Countdown } from "./countdown"
+import { CountUp, Parallax } from "./motion-bits"
 import { Pill } from "./section"
 
 const stats = [
@@ -58,7 +59,9 @@ export function Hero() {
               {stats.map(([n, label]) => (
                 <div key={label} className="px-3 text-center sm:px-4">
                   <dt className="sr-only">{label}</dt>
-                  <dd className="text-2xl font-semibold tracking-tight text-sun sm:text-[28px]">{n}</dd>
+                  <dd className="text-2xl font-semibold tracking-tight text-sun tabular-nums sm:text-[28px]">
+                    <CountUp to={n} />
+                  </dd>
                   <dd className="mt-0.5 text-[11px] leading-tight text-muted-foreground sm:text-xs">{label}</dd>
                 </div>
               ))}
@@ -103,6 +106,7 @@ function HeroArt() {
       <div aria-hidden className="absolute inset-x-[14%] bottom-[5%] h-[12%] rounded-[50%] border border-crab/40 bg-[radial-gradient(closest-side,rgb(255_75_62/0.35),transparent)] shadow-[0_0_60px_rgb(255_75_62/0.35)]" />
       <div aria-hidden className="absolute inset-x-[22%] bottom-[7.5%] h-[6%] rounded-[50%] bg-black/60 blur-md" />
 
+      <Parallax range={40} className="absolute inset-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/renders/hero_wubbo.webp"
@@ -112,6 +116,7 @@ function HeroArt() {
         height={1800}
         fetchPriority="high"
       />
+      </Parallax>
 
       {/* floating UI */}
       <Glass className="animate-float top-[2%] -left-1 w-44 sm:top-[6%] sm:-left-6 sm:w-52">

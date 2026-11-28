@@ -1,5 +1,5 @@
 import { facts, site } from "@/config/site"
-import { Check, Clock, Cpu, KeyRound, Lock, Wrench } from "lucide-react"
+import { BadgeCheck, Check, Clock, Cpu, Infinity as InfinityIcon, KeyRound, Lock, Wrench, Zap } from "lucide-react"
 import { BuyButton } from "./buy"
 import { Countdown } from "./countdown"
 import { Reveal } from "./reveal"
@@ -56,6 +56,23 @@ export function Pricing() {
                 ))}
               </ul>
               <BuyButton className="mt-8 w-full justify-between" />
+              {site.guarantee && (
+                <p className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-mint/25 bg-mint/10 px-4 py-3 text-sm font-medium text-mint">
+                  <BadgeCheck className="size-4" /> {site.guarantee}
+                </p>
+              )}
+              <ul className="mt-5 grid grid-cols-3 gap-2 text-center text-[11px] text-muted-foreground">
+                {[
+                  [<Zap key="z" className="mx-auto size-4 text-sun" />, "Instant access"],
+                  [<InfinityIcon key="i" className="mx-auto size-4 text-sky" />, "Pay once, keep it"],
+                  [<Lock key="l" className="mx-auto size-4 text-mint" />, "Secure via Whop"],
+                ].map(([icon, label]) => (
+                  <li key={label as string} className="rounded-xl bg-white/[0.03] px-2 py-2.5">
+                    {icon}
+                    <span className="mt-1 block">{label}</span>
+                  </li>
+                ))}
+              </ul>
               <p className="mt-4 flex items-start gap-2 text-xs text-muted-foreground">
                 <Lock className="mt-0.5 size-3.5 shrink-0" />
                 <span>

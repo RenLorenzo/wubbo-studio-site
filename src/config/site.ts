@@ -22,6 +22,8 @@ export const site = {
   // A REAL sale deadline, e.g. "2026-12-05T23:59:00Z". "" = no countdown.
   offerEnds: "",
   offerText: "Launch price",
+  // Only if you really offer one, e.g. "14-day money-back guarantee". "" = hidden.
+  guarantee: "",
 
   // RESULTS ───────────────────────────────────────────────────
   // Real numbers only, e.g. { value: "1.2M", label: "views in 30 days" }.

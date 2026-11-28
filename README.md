@@ -6,6 +6,8 @@ A landing page that sells the pipeline through a Whop store.
 - **Font:** Open Runde, via @fontsource.
 - **Output:** a static export, so it runs on any static host.
 
+**Connecting Whop, step by step: see [WHOP_SETUP.md](WHOP_SETUP.md).**
+
 ## Edit the settings
 
 Everything you change lives in **`src/config/site.ts`**:
@@ -47,11 +49,14 @@ This writes the finished site to **`out/`**.
 
 - `src/app/page.tsx`: the page, one section after another.
 - `src/components/site/*`:
-  - nav, hero, examples, how, studio, pipeline, crew, included, pricing, faq, closing (results, final CTA, footer), buy-bar
-  - helpers: `reveal`, `section`, `buy`, `countdown`, `before-after`, `caption-demo`
+  - nav, hero, video-wall, examples, **journey** (the scroll story of one real short), full-short, studio, pipeline, compare, crew, included, pricing, faq, closing (results, final CTA, footer), buy-bar
+  - helpers: `motion-bits` (scroll progress, count-up, word reveal, tilt-in, parallax), `reveal`, `section`, `buy`, `countdown`, `before-after`, `caption-demo`
+- `src/data/vo.json`: waveform peaks and word times for the voice-over player in the journey.
 - `src/components/ui/*`: the shadcn components.
 - `public/renders/`: transparent 3D renders of Wubbo and the cast from Blender (hero, crew portraits, group, props).
-- `public/media/`: 8-second clips and posters from finished shorts, plus the logo.
+- `public/media/hq/`: 10-second openings of the newest film-look shorts (720×1280, with sound). `public/media/full-short.mp4` is one whole short.
+- `public/wall/`: 16 muted 2.6-second moments for the video wall.
+- `public/journey/`: real files from "Every Pet Is Invisible": staging stills, review strip, preview, voice-over clip and the final.
 - `public/stills/`: before/after pairs for the film look, plus the review strip.
 - `public/board/`: shot-board thumbnails.
 
