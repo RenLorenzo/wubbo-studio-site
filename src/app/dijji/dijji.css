@@ -1,0 +1,64 @@
+﻿.dijji-root {
+  --ring: #6d9fff;
+  --muted: #232323;
+  --border: #262626;
+  --muted-foreground: #aaa;
+  background: #090909;
+  color: #fafafa;
+  min-height: 100dvh;
+  padding-left: 58px;
+  font-family: var(--font-inter), sans-serif;
+}
+.dijji-root :is(h1,h2,h3) {font-family: inherit}
+.dijji-root button:focus-visible,.dijji-root a:focus-visible {outline: 2px solid #669aff; outline-offset: 2px}
+.dijji-rail {
+  position:fixed; inset:0 auto 0 0; z-index:5;
+  width:58px; background:#090909; border-right:1px solid var(--border);
+}
+.dijji-rail button {display:grid; place-items:center; width:100%; height:38px; color:#969696; margin-bottom:3px}
+.dijji-rail svg {width:18px; height:18px}
+.dijji-rail button:hover,.dijji-root button[aria-pressed=true] {color:white; background:#202020; border-radius:4px}
+.dijji-rail button[aria-pressed=true] {box-shadow:inset 3px 0 white; border-radius:0}
+.dijji-rail .dijji-logo {font-family:Georgia,serif; font-style:italic; font-size:26px; font-weight:700; height:52px; color:white; margin-bottom:16px}
+.dijji-header {display:flex;align-items:center;justify-content:space-between;height:51px;padding:0 18px;background:#090909;border-bottom:1px solid #202020}
+.dijji-header nav {display:flex;height:100%;gap:10px}
+.dijji-header nav button {padding:0 10px;font-size:13px;color:#ababab;font-weight:500}
+.dijji-header nav button:hover {color:white}
+.dijji-header nav button[aria-pressed=true] {border-radius:0;box-shadow:inset 0 -2px white;background:none}
+.dijji-hero {
+  min-height:336px;
+  display:grid; place-items:center; position:relative; text-align:center;
+  padding:50px 18px; background:
+  radial-gradient(ellipse at 0% 70%,#00308688,transparent 38%),
+  radial-gradient(ellipse at 100% 60%,#003ba275,transparent 39%),
+  #040914;
+  border-bottom:1px solid #15191f;
+}
+.dijji-hero h1 {font-size:clamp(27px,4vw,44px); font-weight:600;letter-spacing:-.055em;line-height:1.13}
+.dijji-cover {
+  display:flex;align-items:center;overflow:hidden;position:relative;
+  aspect-ratio:2.12; padding:0 7%;border-radius:6px;
+  background:radial-gradient(ellipse at 50% 120%,#668aff,transparent 65%),linear-gradient(120deg,#142381,#2858ed 55%,#0d1f80);
+  box-shadow:inset 0 0 0 1px #ffffff14;
+}
+article:nth-child(2) .dijji-cover {background:radial-gradient(ellipse at 50% 120%,#44d3af,transparent 63%),linear-gradient(120deg,#064844,#058580 55%,#00312b)}
+.dijji-cover::before {content:"";position:absolute;inset:0;background-image:radial-gradient(#fff3 1px,transparent 1px);background-size:7px 7px;mask-image:linear-gradient(45deg,black,transparent 55%,black)}
+.dijji-cover img {position:absolute; width:45%;height:auto;top:8%;left:51%;border:1px solid #ffffff45; border-radius:4px;box-shadow:0 7px 26px #0006; transform:rotate(9deg); transition:transform .25s}
+.dijji-cover img:last-child {left:40%; top:16%; transform:rotate(-6deg)}
+.dijji-cover:hover img:last-child {transform:rotate(-4deg) translateY(-3%)}
+.dijji-row {display:flex;align-items:center;justify-content:space-between;width:100%;font-size:14px;padding:14px 0;border-bottom:1px solid #252525}
+.dijji-row:hover {color:#83abff}
+@media(max-width:767px) {
+  .dijji-rail{display:none}
+  .dijji-root{padding:0}
+  .dijji-header{padding:0 14px}
+  .dijji-header nav{gap:12px}
+  .dijji-header nav button {padding:0 2px;font-size:12px}
+  .dijji-hero {min-height:284px;padding-inline:14px}
+  .dijji-hero canvas {opacity:.65}
+  .dijji-cover {aspect-ratio:2.35}
+}
+@media(max-width:370px){
+  .dijji-hero input {font-size:14px;padding-left:33px;padding-right:34px}
+  .dijji-hero form button[type=submit] {padding:0 12px}
+}
